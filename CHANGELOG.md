@@ -4,6 +4,9 @@ All notable changes to Redpool are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+- An unreachable BMC now answers `502 Bad Gateway`, or `504 Gateway Timeout` when it does not respond in time, instead of `500` or `404`. The error log names the underlying exception.
+
 ## [1.0.0] - 2026-11-25
 
 First public release of Redpool.
