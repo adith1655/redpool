@@ -152,7 +152,6 @@ def _record_error_response_metric(target: str, status_code: str) -> None:
     metrics.observe_error_response(target, status_code)
 
 
-# Define resource type enum
 def _unreachable_status(exc: BaseException) -> Optional[int]:
     """504 or 502 when *exc* means the BMC could not be reached, otherwise None.
 
@@ -177,6 +176,7 @@ def _describe_error(exc: BaseException) -> str:
     return f"{exc!r} caused by {exc.__cause__!r}"
 
 
+# Define resource type enum
 class ResourceType(str, Enum):
     ROOT = "root"
     RESOURCE = "resource"
